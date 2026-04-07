@@ -1,5 +1,5 @@
 <?php
-require_once '../Controllers/db.php';
+require_once 'Controllers/db.php';
 
 $usuarios = [];
 $total_usuarios = 0;

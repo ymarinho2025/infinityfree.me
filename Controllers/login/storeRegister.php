@@ -1,8 +1,8 @@
 <?php
 
-require_once '../Controllers/db.php';
-require_once '../Controllers/login/key.php';
-require_once '../Controllers/vendor/autoload.php';
+require_once 'Controllers/db.php';
+require_once 'Controllers/login/key.php';
+require_once 'Controllers/vendor/autoload.php';
 
 if (isset($_POST['email']) && isset($_POST['name']) && isset($_POST['password'])) {
     $email = $_POST['email'];

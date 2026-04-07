@@ -1,5 +1,5 @@
 <?php
-require_once '../Controllers/db.php';
+require_once 'Controllers/db.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
 
