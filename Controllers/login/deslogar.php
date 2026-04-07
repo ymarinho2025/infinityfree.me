@@ -1,7 +1,7 @@
 <?php
 
-require_once 'key.php';
-require_once 'vendor/autoload.php';
+require_once '../Controllers/login/key.php';
+require_once '../Controllers/vendor/autoload.php';
  
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
