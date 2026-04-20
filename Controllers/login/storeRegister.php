@@ -4,43 +4,36 @@ require_once 'Controllers/db.php';
 require_once 'Controllers/login/key.php';
 require_once 'Controllers/vendor/autoload.php';
 
-if (isset($_POST['email']) && isset($_POST['name']) && isset($_POST['password'])) {
-    $email = $_POST['email'];
-    $nome = $_POST['name'];
-    $senha = $_POST['password'];
+$email = trim($_POST['email'] ?? '');
+$nome  = trim($_POST['name'] ?? '');
+$senha = $_POST['password'] ?? '';
+$hash = hash('sha256', $senha);   
 
-    if (strlen($senha) < 8) {
-    echo "A senha deve conter no mínimo 8 caracteres.";
-    exit;
-}
-
-    $emailRegex = "/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/"; // Matches the whole word "web", case-insensitive
-    $invalidCharsRegex = "/[()\/\\<>]/";
-
-    if (!preg_match($emailRegex, $email)) {
-    echo "Email Invalido";
-}
-    if (preg_match($invalidCharsRegex, $nome)) {
-    echo "O nome contém caracteres inválidos: ( ) / \\ < >";
-}
-    $hash = hash('sha256', $senha);
-    
     $stmt = $mysqli->prepare("SELECT email FROM users WHERE email = ?");
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $result = $stmt->get_result();
 
     if ($result->num_rows > 0) {
-        echo "Email já cadastrado.";
+    // achar maneira de mostrar mensagem de email já cadastrado    
+    // echo "Email já cadastrado.";
     } else {
 
         $stmt = $mysqli->prepare("INSERT INTO users (name, email, password) VALUES (?, ?, ?)");
         $stmt->bind_param("sss", $nome, $email, $hash);
         if ($stmt->execute()) {
-            echo "Usuário registrado com sucesso!";
+            // achar maneira de mostrar mensagem de sucesso'
+            // echo "Usuário registrado com sucesso!";
         } else {
-            echo "Erro ao registrar usuário: " . $stmt->error;
+        // achar maneira de mostrar mensagem de erro   
+        // echo "Erro ao registrar usuário: " . $stmt->error;
         }
     }
-}
+    $auth_token = $_COOKIE['auth_token'] ?? null;
+
+if ($auth_token) {
+    echo "<script>window.location.href = '/home.php';</script>";
+    exit();
+    }
+
 ?>
